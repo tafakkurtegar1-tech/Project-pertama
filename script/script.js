@@ -14,71 +14,109 @@ const countdownFunction = setInterval(() => {
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
     // Tampilkan hasil di HTML
-    document.getElementById("countdown").innerHTML = `${days} Hari ${hours} Jam ${minutes} Menit ${seconds} Detik`;
+    const countdownEl = document.getElementById("countdown");
+    if (countdownEl) {
+        countdownEl.innerHTML = `${days} Hari ${hours} Jam ${minutes} Menit ${seconds} Detik`;
+    }
 
     // Jika waktu hitung mundur habis
     if (distance < 0) {
         clearInterval(countdownFunction);
-        document.getElementById("countdown").innerHTML = "ACARA SEDANG BERLANGSUNG!";
+        if (countdownEl) {
+            countdownEl.innerHTML = "ACARA SEDANG BERLANGSUNG!";
+        }
     }
 }, 1000);
 
 // ==========================================
-// FITUR RSVP & DAFTAR HADIR (Tersusun ke Bawah)
+// 2. FITUR RSVP & DAFTAR HADIR (Koneksi Google Sheets)
 // ==========================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8cQG_LBFyFhl-jVjZrsfjtfgWqf-tduxq5MRQ_luq57sgTWF8LA-rZtNGl7IGyeo9YQ/exec";
 
-// Fungsi untuk mengambil data dan menyusunnya di bawah form
-function tampilkanDaftarHadir() {
+// Fungsi untuk mengambil data dari Google Sheets dan menyusunnya di bawah form
+async function tampilkanDaftarHadir() {
     const listElemen = document.getElementById('daftarHadirList');
-    listElemen.innerHTML = ""; // Bersihkan daftar lama sebelum menyusun ulang
+    if (!listElemen) return;
+    
+    listElemen.innerHTML = "<li>Memuat daftar hadir...</li>"; 
 
-    // Ambil data dari penyimpanan browser (localStorage)
-    const dataTamu = JSON.parse(localStorage.getItem('reuniTamu')) || [];
+    try {
+        const response = await fetch(SCRIPT_URL);
+        const dataTamu = await response.json();
+        
+        listElemen.innerHTML = ""; // Bersihkan daftar lama sebelum menyusun ulang
 
-    // Susun data tamu ke bawah
-    dataTamu.forEach(tamu => {
-        const li = document.createElement('li');
-        
-        // Atur warna label status (Hadir/Tidak Hadir)
-        const badgeClass = tamu.status === 'Hadir' ? 'badge-hadir' : 'badge-tidakhadir';
-        
-        li.innerHTML = `
-            <div class="tamu-info">
-                <strong>${tamu.nama}</strong> 
-                <span class="tamu-angkatan">Angkatan ${tamu.angkatan}</span>
-            </div>
-            <span class="${badgeClass}">${tamu.status}</span>
-        `;
-        
-        // Menggunakan prepend agar yang terbaru berada di susunan paling atas
-        listElemen.prepend(li);
-    });
+        // Susun data tamu ke bawah
+        dataTamu.forEach(tamu => {
+            const li = document.createElement('li');
+            
+            // Atur warna label status (Hadir/Tidak Hadir)
+            const badgeClass = tamu.status === 'Hadir' ? 'badge-hadir' : 'badge-tidakhadir';
+            
+            li.innerHTML = `
+                <div class="tamu-info">
+                    <strong>${tamu.nama}</strong> 
+                    <span class="tamu-angkatan">Angkatan ${tamu.angkatan}</span>
+                </div>
+                <span class="${badgeClass}">${tamu.status}</span>
+            `;
+            
+            // Menggunakan prepend agar yang terbaru berada di susunan paling atas
+            listElemen.prepend(li);
+        });
+    } catch (error) {
+        console.error("Gagal mengambil data dari Google Sheets:", error);
+        listElemen.innerHTML = "<li>Gagal memuat daftar hadir.</li>";
+    }
 }
 
-// Jalankan fungsi ini saat halaman pertama kali dibuka agar data lama tetap tersusun
-tampilkanDaftarHadir();
+// Jalankan fungsi ini saat halaman pertama kali dibuka
+document.addEventListener("DOMContentLoaded", tampilkanDaftarHadir);
 
 // Logika ketika tombol "Kirim Konfirmasi" diklik
-document.getElementById('rsvpForm').addEventListener('submit', function(e) {
-    e.preventDefault(); // Mencegah halaman reload
-    
-    const nama = document.getElementById('nama').value;
-    const angkatan = document.getElementById('angkatan').value;
-    const status = document.getElementById('status').value;
+const rsvpForm = document.getElementById('rsvpForm');
+if (rsvpForm) {
+    rsvpForm.addEventListener('submit', async function(e) {
+        e.preventDefault(); // Mencegah halaman reload
+        
+        const nama = document.getElementById('nama').value;
+        const angkatan = document.getElementById('angkatan').value;
+        const status = document.getElementById('status').value;
+        
+        const submitBtn = this.querySelector('button[type="submit"]') || this.querySelector('.btn-submit');
+        if (submitBtn) {
+            submitBtn.innerText = "Mengirim...";
+            submitBtn.disabled = true;
+        }
 
-    // Ambil data lama, lalu tambah data baru
-    const dataTamu = JSON.parse(localStorage.getItem('reuniTamu')) || [];
-    dataTamu.push({ nama, angkatan, status });
+        const formData = { nama, angkatan, status };
 
-    // Simpan kembali ke penyimpanan browser
-    localStorage.setItem('reuniTamu', JSON.stringify(dataTamu));
-
-    // Perbarui susunan daftar di bawah form secara otomatis
-    tampilkanDaftarHadir();
-    
-    // Reset form agar inputan kosong kembali
-    this.reset();
-});
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.status === 'success') {
+                alert(`Terima kasih ${nama}! Konfirmasi kehadiran berhasil dikirim.`);
+                this.reset(); // Reset form agar inputan kosong kembali
+                tampilkanDaftarHadir(); // Perbarui susunan daftar secara realtime
+            } else {
+                throw new Error("Gagal menyimpan data.");
+            }
+        } catch (error) {
+            alert("Terjadi kesalahan koneksi. Silakan coba kirim ulang!");
+            console.error(error);
+        } finally {
+            if (submitBtn) {
+                submitBtn.innerText = "Kirim Konfirmasi";
+                submitBtn.disabled = false;
+            }
+        }
+    });
+}
 
 // ==========================================
 // 3. FITUR KONTROL AUDIO (PLAY / PAUSE)
@@ -86,16 +124,18 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e) {
 const bgMusic = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 
-musicBtn.addEventListener("click", function() {
-    if (bgMusic.paused) {
-        bgMusic.play();
-        musicBtn.innerHTML = "⏸️ Pause Music";
-        musicBtn.style.backgroundColor = "#34d399";
-        musicBtn.style.color = "white";
-    } else {
-        bgMusic.pause();
-        musicBtn.innerHTML = "🎵 Play Music";
-        musicBtn.style.backgroundColor = "white";
-        musicBtn.style.color = "#1e293b";
-    }
-});
+if (musicBtn && bgMusic) {
+    musicBtn.addEventListener("click", function() {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            musicBtn.innerHTML = "⏸️ Pause Music";
+            musicBtn.style.backgroundColor = "#34d399";
+            musicBtn.style.color = "white";
+        } else {
+            bgMusic.pause();
+            musicBtn.innerHTML = "🎵 Play Music";
+            musicBtn.style.backgroundColor = "white";
+            musicBtn.style.color = "#1e293b";
+        }
+    });
+}
