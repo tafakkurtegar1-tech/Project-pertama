@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Resmi Reuni Akbar</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <!-- Elemen Audio (Ganti src dengan file musik lokal kamu jika ada) -->
+    <audio id="bgMusic" loop>
+        <source src="assets/COVER.mpeg" type="audio/mp3">
+        Browser kamu tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Tombol Musik Mengambang -->
+    <button id="musicBtn" class="music-control-btn">🎵 Play Music</button>
+
+    <!-- Header / Hero Section -->
+    <header class="hero">
+    <div class="hero-content">
+        <span class="sub-title">📜 Undangan Resmi</span>
+        
+        <!-- Efek mengetik diaplikasikan di h1 ini -->
+        <h1 class="efek-ketik">REUNI MA YPI BAITURRAHMAN LELES</h1>
+        
+        <p class="tagline animasi-muncul"><strong>"AssalamuAlaikum, Sampurasun...!(Rampesnya ditunggu yaa..)"<br></strong> "Dulu kita sebangku, menghafal bareng, ngaji bareng, nakal bareng, Sekarang saatnya kita ngumpul lagi."</p>
+        
+        <!-- Tambahkan class 'animasi-foto' di galeri foto -->
+        <div class="foto-gallery animasi-foto">
+            <img src="assets/yy.jpg" alt="Foto Kenangan 1" class="img-hero">
+            <img src="assets/cc.jpg" alt="Foto Kenangan 2" class="img-hero">
+            <img src="assets/images.jpg" alt="Foto Kenangan 3" class="img-hero"> 
+        </div>
+
+        <div class="countdown-container">
+            <p>Hitung Mundur Acara:</p>
+            <div id="countdown" class="countdown"></div>
+        </div>
+    </div>
+</header>
+
+    <!-- Detail Acara -->
+    <section class="details">
+        <h2>Detail Pelaksanaan</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="icon">📅</div>
+                <h3>Waktu</h3>
+                <p><strong>Sabtu, 8 Agustus 2026</strong><br>Pukul 10.00 WIB - Selesai</p>
+            </div>
+            <div class="info-card">
+                <div class="icon">📍</div>
+                <h3>Tempat</h3>
+                <p><strong>Aula Utama Gedung Serbaguna MA YPIB</strong><br>Jl. Babakanmuncang.115, Kp. Karanganyar No.001/001, Ciburial, Kec. Leles, Kabupaten Garut, Jawa Barat 44152</p>
+                <a href="https://maps.app.goo.gl/t3LmuEaWXsXPEJB37" target="_blank" class="btn-maps">🗺️ Buka Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KODE BARU: SECTION SUSUNAN ACARA -->
+    <section class="details">
+        <h2>Susunan Acara</h2>
+        <p class="rundown-sub" style="margin-bottom: 30px; color: #64748b;">Rangkaian kegiatan nostalgia dan silaturahmi kita</p>
+        
+        <div class="info-grid">
+            <!-- Acara 1 -->
+            <div class="info-card">
+                <div class="icon">🕒</div>
+                <h3>10.00 - 10.30</h3>
+                <p><strong>Registrasi Tamu & Welcoming</strong></p>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 5px;">Pengisian daftar hadir digital, pembagian seminar kit & photobooth kenangan.</p>
+            </div>
+            
+            <!-- Acara 2 -->
+            <div class="info-card">
+                <div class="icon">📖</div>
+                <h3>10.30 - 11.00</h3>
+                <p><strong>Pembukaan & Sambutan</strong></p>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 5px;">Pembacaan Ayat Suci Al-Qur'an, dilanjut Bersalawat, dan Sambutan Ketua Panitia & Kepala Sekolah.</p>
+            </div>
+            
+            <!-- Acara 3 -->
+            <div class="info-card">
+                <div class="icon">🎬</div>
+                <h3>11.00 - 12.00</h3>
+                <p><strong>Kilas Balik & Video</strong></p>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 5px;">Nostalgia dokumenter masa sekolah serta pesan kesan perwakilan angkatan.</p>
+            </div>
+            
+            <!-- Acara 4 -->
+            <div class="info-card">
+                <div class="icon">🍱</div>
+                <h3>12.00 - 13.30</h3>
+                <p><strong>Ishoma</strong></p>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 5px;">Istirahat, Shalat & Makan Siang. Ramah tamah santai dan makan bersama antar alumni.</p>
+            </div>
+            
+            <!-- Acara 5 -->
+            <div class="info-card">
+                <div class="icon">🎁</div>
+                <h3>13.30 - 15.00</h3>
+                <p><strong>Hiburan & Doorprize</strong></p>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 5px;">Live music instrumen piano, games interaktif seru, dan pembagian hadiah.</p>
+            </div>
+
+            <!-- Acara 6 -->
+            <div class="info-card">
+                <div class="icon">📸</div>
+                <h3>15.00 - Selesai</h3>
+                <p><strong>Foto Bersama & Penutup</strong></p>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 5px;">Sesi dokumentasi akbar seluruh alumni beserta jajaran guru dan penutupan resmi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form RSVP (Interaktif) -->
+
+    <section class="rsvp">
+    <div class="rsvp-box">
+        <h2>Konfirmasi Kehadiran</h2>
+        <p class="rsvp-sub">Mohon isi form di bawah ini untuk pendataan.</p>
+        
+        <form id="rsvpForm">
+            <input type="text" id="nama" placeholder="Nama Lengkap Kamu" required>
+            <input type="text" id="angkatan" placeholder="Tahun Angkatan (Contoh: 2018)" required>
+            <select id="status" required>
+                <option value="">Apakah kamu akan datang?</option>
+                <option value="Hadir">Ya, Saya Hadir!</option>
+                <option value="Tidak Hadir">Maaf, Absen Dulu</option>
+            </select>
+            <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+        </form>
+
+        <div id="rsvpMessage" class="hidden"></div>
+
+        <!-- DAFTAR YANG AKAN TERSUSUN KE BAWAH -->
+        <div class="daftar-hadir-section">
+            <h3>Tamu yang Sudah Mengisi:</h3>
+            <ul id="daftarHadirList">
+                <!-- Nama-nama tamu akan otomatis menyusun ke bawah di sini -->
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Panitia Pelaksana Reuni Akbar 2026 &copy; TAFAKUR SOLUSI DIGITAL.</p>
+    </footer>
+
+    <script src="script/script.js"></script>
+</body>
+</html>
