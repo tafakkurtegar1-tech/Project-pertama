@@ -1,0 +1,450 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+    /* Menggunakan linear-gradient gelap agar tulisan putih mudah dibaca. 
+       Ganti 'bg-sekolah.jpg' dengan file background kamu jika ada. */
+    background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), 
+                url('bg-sekolah.jpg') no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.sub-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #34d399;
+    font-weight: 600;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: #34d399;
+}
+
+.tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #cbd5e1;
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+/* Pembungkus Galeri Foto agar Berdampingan */
+.foto-gallery {
+    display: flex;
+    justify-content: center; /* Membuat foto berada di tengah */
+    gap: 20px; /* Jarak antar foto */
+    flex-wrap: wrap; /* KUNCI: Biar otomatis menyusun ke bawah kalau layar HP kekecilan */
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+/* Modifikasi Ukuran Foto agar Seragam dan Rapi */
+.img-hero {
+    width: 280px; /* Lebar foto kita batasi agar muat berjejer */
+    height: 200px; /* Tinggi disamakan agar rapi kotak pas */
+    object-fit: cover; /* KUNCI: Membuat foto otomatis terpotong rapi tanpa jadi gepeng/melar */
+    border-radius: 12px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+/* Efek interaktif tambahan saat foto disentuh kursor */
+.img-hero:hover {
+    transform: scale(1.05);
+}
+
+/* Countdown */
+.countdown-container p {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #34d399;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 25px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+/* Section General */
+.details, .rsvp {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #34d399;
+    margin: 12px auto 0;
+}
+
+/* Cards Detail Acara */
+.info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.info-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    flex: 1;
+    min-width: 280px;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.btn-maps {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 20px;
+    background-color: #f1f5f9;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-maps:hover {
+    background-color: #34d399;
+    color: white;
+}
+
+/* RSVP Form Section */
+.rsvp-box {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.rsvp-sub {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #f8fafc;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #34d399;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+
+.btn-submit {
+    padding: 14px;
+    background-color: #34d399;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #059669;
+}
+
+/* Floating Music Button */
+.music-control-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    background-color: white;
+    color: #1e293b;
+    border: 2px solid #34d399;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Response Message */
+.hidden { display: none; }
+.success-msg {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #d1fae5;
+    color: #065f46;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    border: 1px solid #a7f3d0;
+}
+
+/* Container Daftar Hadir */
+.daftar-hadir-section {
+    margin-top: 35px;
+    border-top: 2px dashed #e2e8f0;
+    padding-top: 25px;
+    text-align: left;
+}
+
+.daftar-hadir-section h3 {
+    font-size: 1.1rem;
+    color: #1e293b;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Pengaturan List agar tersusun rapi ke bawah */
+#daftarHadirList {
+    list-style: none;
+    max-height: 250px; /* Batas tinggi list */
+    overflow-y: auto;  /* Memunculkan scrollbar jika daftar sudah sangat panjang */
+    padding-right: 5px;
+}
+
+/* Setiap baris nama tamu */
+#daftarHadirList li {
+    background: #f8fafc;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    border-left: 4px solid #34d399;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.tamu-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.tamu-angkatan {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Desain Label Status */
+.badge-hadir {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-tidakhadir {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    background-color: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.85rem;
+    margin-top: 60px;
+}
+
+/* ==========================================
+   FITUR ANIMASI TULISAN BERGERAK
+   ========================================== */
+
+/* 1. Mengatur kondisi awal teks sebelum bergerak */
+.animasi-muncul {
+    animation: munculKeAtas 1.5s ease-out forwards;
+    opacity: 0; /* Awalnya transparan */
+}
+
+/* Efek jeda sedikit untuk kalimat tagline agar tidak barengan dengan judul */
+.tagline.animasi-muncul {
+    animation-delay: 0.5s; 
+}
+
+/* 2. Membuat alur gerakan animasi menggunakan @keyframes */
+@keyframes munculKeAtas {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* Teks mulai dari posisi 30px lebih bawah */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Teks kembali ke posisi asli sambil memudar jelas */
+    }
+}
+
+/* 1. Atur latar belakang seluruh halaman agar efek transparan kotaknya terlihat kontras */
+body {
+    background: linear-gradient(135deg, #e0eafc, #cfdef3); /* Latar belakang gradasi biru abu-abu lembut */
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* 2. Mengubah Area Detail Acara agar Transparan Kaca */
+.details {
+    background: rgba(255, 255, 255, 0.35); /* Putih sangat transparan */
+    backdrop-filter: blur(12px); /* Efek blur kaca di belakangnya */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(66, 133, 244, 0.2); /* Border biru tipis transparan */
+    border-radius: 24px;
+    padding: 60px 30px;
+    max-width: 850px;
+    margin: 50px auto; /* Memberi jarak atas bawah agar terlihat mengambang */
+    box-shadow: 0 15px 35px rgba(66, 133, 244, 0.08); /* Bayangan lembut warna biru */
+}
+
+/* 3. Kartu di dalam Detail Acara dibuat lebih transparan lagi dengan sentuhan Biru Google */
+.info-card {
+    background: rgba(255, 255, 255, 0.5); /* Setengah transparan */
+    backdrop-filter: blur(8px);
+    padding: 35px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(66, 133, 244, 0.05);
+    flex: 1;
+    min-width: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.15);
+    border-color: rgba(66, 133, 244, 0.4); /* Menguat saat disentuh kursor */
+}
+
+/* 4. Mengubah Area RSVP menjadi Transparan */
+.rsvp {
+    background: rgba(255, 255, 255, 0.25); /* Transparan */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(66, 133, 244, 0.15);
+    border-radius: 24px;
+    padding: 60px 30px;
+    max-width: 850px;
+    margin: 50px auto;
+    box-shadow: 0 15px 35px rgba(66, 133, 244, 0.05);
+}
+
+/* Box form di dalam RSVP juga dibuat menyatu secara transparan */
+.rsvp-box {
+    background: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(10px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(66, 133, 244, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+/* 5. Input Form dibuat transparan semi-putih agar estetik */
+input, select {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(66, 133, 244, 0.25);
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: rgba(255, 255, 255, 0.6); /* Input transparan */
+    color: #334155;
+    transition: all 0.2s;
+}
